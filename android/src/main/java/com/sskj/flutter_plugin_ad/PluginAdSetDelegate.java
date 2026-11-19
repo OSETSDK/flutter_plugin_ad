@@ -17,12 +17,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 
 import com.jiagu.sdk.OSETSDKProtected;
-import com.kc.openset.ad.full.OSETFullAd;
-import com.kc.openset.ad.full.OSETFullVideo;
 import com.kc.openset.ad.intestitial.OSETInterstitial;
 import com.kc.openset.ad.intestitial.OSETInterstitialAd;
-import com.kc.openset.ad.listener.OSETFullAdLoadListener;
-import com.kc.openset.ad.listener.OSETFullVideoListener;
 import com.kc.openset.ad.listener.OSETInterstitialAdLoadListener;
 import com.kc.openset.ad.listener.OSETInterstitialListener;
 import com.kc.openset.ad.listener.OSETRewardAdLoadListener;
@@ -169,7 +165,7 @@ public class PluginAdSetDelegate implements PluginRegistry.ActivityResultListene
                 showInterstitialAd(call, result);
                 break;
             case "showFullscreenVideoAd":
-                showFullscreenVideoAd(call, result);
+                showUnsupportedAd(call, result);
                 break;
             case "startLoadRewardVideoAd":
                 startLoadRewardVideo(call, result);
@@ -509,62 +505,14 @@ public class PluginAdSetDelegate implements PluginRegistry.ActivityResultListene
         result.success(true);
     }
 
-    public void showFullscreenVideoAd(MethodCall call, MethodChannel.Result result) {
-        String posId = call.argument(POS_ID);
+    /**
+     * 全屏视频能力已在原生 SDK 6.6.0.0 中移除（com.kc.openset.ad.full 不再存在），
+     * Android 端显式回调失败，避免 Dart 侧调用后收不到任何事件；iOS 端全屏视频仍然可用。
+     */
+    public void showUnsupportedAd(MethodCall call, MethodChannel.Result result) {
         String adId = call.argument(AD_ID);
-        if (TextUtils.isEmpty(posId)) {
-            result.error("-300", "参数错误，posId 不能为空", new Exception("参数错误，posId 不能为空"));
-            return;
-        }
-        //在首页中OnCreate调用以下代码可以开始加载广告并缓存
-        OSETFullVideo.getInstance()
-                .setContext(activity)
-                .setPosId(posId)
-                .loadAd(new OSETFullAdLoadListener() {
-                    @Override
-                    public void onLoadSuccess(OSETFullAd osetFullAd) {
-                        postEvent(adId, OSETAdEvent.onAdLoaded);
-                        osetFullAd.showAd(activity, new OSETFullVideoListener() {
-
-                            @Override
-                            public void onVideoStart() {
-                                android.util.Log.d(TAG, "onVideoStart---");
-                            }
-
-                            @Override
-                            public void onError(String s, String s1) {
-                                postEvent(adId, "广告显示错误：" + s + ", " + s1, OSETAdEvent.onAdError);
-                            }
-
-                            @Override
-                            public void onClick() {
-                                postEvent(adId, OSETAdEvent.onAdClicked);
-                            }
-
-                            @Override
-                            public void onClose() {
-                                postEvent(adId, OSETAdEvent.onAdClosed);
-                            }
-
-                            @Override
-                            public void onShow() {
-                                postEvent(adId, OSETAdEvent.onAdExposure);
-                            }
-
-                            @Override
-                            public void onVideoEnd() {
-                                android.util.Log.d(TAG, "onVideoEnd---key:");
-                            }
-
-                        });
-                    }
-
-                    @Override
-                    public void onLoadFail(String s, String s1) {
-                        postEvent(adId, "广告加载错误：" + s + ", " + s1, OSETAdEvent.onAdError);
-                    }
-                });
-        result.success(true);
+        postEvent(adId, "当前 Android 广告SDK(6.6.0.0)已移除全屏视频能力，请改用激励视频或插屏广告", OSETAdEvent.onAdError);
+        result.success(false);
     }
 
     public void startLoadRewardVideo(MethodCall call, MethodChannel.Result result) {

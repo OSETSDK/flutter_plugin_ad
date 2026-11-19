@@ -9,7 +9,7 @@
 
 ```
 dependencies:
-  flutter_openset_ads: ^1.1.39
+  flutter_openset_ads: ^1.1.40
 ```
 
 
@@ -269,6 +269,8 @@ bool ok = await OSETAdSDK.initAd(
 
 * 4、全屏视频
 具体代码请参考demo 中的 lib/page/FullVideoAdPage.dart
+
+> Android 端自广告SDK 6.6.0.0 起不再提供全屏视频能力（com.kc.openset.ad.full 已移除），调用后只会回调 `onAdFailed`；iOS 端可正常使用。
 ```
     /// 创建全屏视频广告加载器
     _fullVideoAdLoader = OSETFullVideoAdLoader();
@@ -452,7 +454,7 @@ bool ok = await OSETAdSDK.initAd(
 | 插屏广告位id    | 1D273967F51868AF2C4E080D496D06D0 |
 | banner广告位id | 107EB50EDFE65EA3306C8318FD57D0B3 |
 | 激励视频广告位id  | 09A177D681D6FB81241C3DCE963DCB46 |
-| 全屏视频广告位id  | D879C3DED01D5CE319CD2751474BA8E4 |
+| 全屏视频广告位id  | D879C3DED01D5CE319CD2751474BA8E4（Android 6.6.0.0 起已下线） |
 | 模版信息流广告位id | 89FEEA66F9228ED3F6420294B89A902B |
 
 

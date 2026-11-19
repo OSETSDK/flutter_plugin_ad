@@ -64,3 +64,10 @@
 - 修复：显式声明插件 ndkVersion，避免回落到 AGP 默认 NDK 版本而强制接入方升级 NDK
 - 修复：移除与 SDK manifest 重复声明的 OSETWebViewActivity，解决 manifest 合并冲突
 - 修复：example 的 Dart SDK 约束放宽为 ^3.5.0，可用 Flutter 3.24.x 正常运行
+
+## [1.1.40]
+- 安卓原生SDK升级至 6.6.0.0（取自官方对接文档），第三方 ADN 适配器同步升级：
+  - 百度 9.460.1、GroMore 7.8.1.4.1、SigMob 4.25.84.1、快手 5.9.10.1.1、广点通 4.710.1580.1、海量 3.482.14.448.2
+  - 倍孜 5.5.0.2.6、Tanx 3.7.37.4、章鱼 2.6.8.11.1、华为 13.4.90.300.1 版本不变
+- 移除 Android 端全屏视频实现（6.6.0.0 基础包已不再包含 com.kc.openset.ad.full）：
+  `showFullscreenVideoAd` 调用后回调 `onAdFailed`，Dart 侧 `OSETFullVideoAdLoader` 保留，iOS 全屏视频不受影响

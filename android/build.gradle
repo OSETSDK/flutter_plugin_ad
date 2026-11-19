@@ -104,22 +104,22 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.8.6'
 
     //基础包 start
-    implementation("com.shenshi:ad-openset-sdk:6.5.9.2")
+    implementation("com.shenshi:ad-openset-sdk:6.6.0.0")
     //基础包 end
 
     //    百度 start
     // 注意百度9.373版本开始，强制使用Androidx，如果使用这个版本以上的百度sdk，请将项目改为Androidx
-    implementation 'com.shenshi:ad-baidu-adapter:9.450.5'
+    implementation 'com.shenshi:ad-baidu-adapter:9.460.1'
     //    百度 end
 
 //    穿山甲&GroMore start
-    implementation("com.shenshi:ad-gromore-adapter:7.7.1.6.1")// 纯广告SDK
+    implementation("com.shenshi:ad-gromore-adapter:7.8.1.4.1")// 纯广告SDK
 
     //因为tanx会依赖第三方库 implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.8.0' 会和 gromore短剧的依赖库冲突，如果不使用tanx，请按照这个对接
-//    implementation("com.shenshi:ad-gromore-ct-adapter:7.7.1.6.1") // 包括广告和短剧内容SDK
+//    implementation("com.shenshi:ad-gromore-ct-adapter:7.8.1.4.1") // 包括广告和短剧内容SDK
 
     //因为tanx会依赖第三方库 implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.8.0' 会和 gromore短剧的依赖库冲突，如果使用tanx，请按照这个对接
-//    implementation("com.shenshi:ad-gromore-ct-adapter:7.7.1.6.1") {
+//    implementation("com.shenshi:ad-gromore-ct-adapter:7.8.1.4.1") {
 //        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
 //    }// 包括广告和短剧内容SDK
 
@@ -129,15 +129,15 @@ dependencies {
 //    穿山甲&GroMore end
 
     //sigmob start
-    implementation("com.shenshi:ad-sigmob-adapter:4.25.81.1")
+    implementation("com.shenshi:ad-sigmob-adapter:4.25.84.1")
     //sigmob end
 
     //快手 start
-    implementation 'com.shenshi:ad-kuaishou-adapter:5.6.10.1.1'// 快手-纯广告SDK
+    implementation 'com.shenshi:ad-kuaishou-adapter:5.9.10.1.1'// 快手-纯广告SDK
     //快手 end
 
     //广点通 start
-    implementation 'com.shenshi:ad-guangdiantong-adapter:4.690.1560.7'
+    implementation 'com.shenshi:ad-guangdiantong-adapter:4.710.1580.1'
     //广点通 end
 
     //倍孜 start
@@ -149,7 +149,7 @@ dependencies {
     //tanx end
 
     //海量 start
-    implementation 'com.shenshi:ad-hailiang-adapter:3.482.14.448.1'
+    implementation 'com.shenshi:ad-hailiang-adapter:3.482.14.448.2'
     //海量 end
 
     //章鱼 start
