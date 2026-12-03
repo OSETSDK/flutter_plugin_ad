@@ -64,6 +64,12 @@ class OSETPrivacyConfig {
   /// 注意：请传入原始 oaid，无需 md5 加密，SDK 整体信息加密传输已满足合规需要。
   String? oaid;
 
+  /// 是否允许 SDK 主动读取 GAID（Google 广告 ID），默认 true。
+  ///
+  /// 原生 SDK 6.6.0.0 起 GAID 从 [canUseOaid] 中拆成独立开关，
+  /// 需要单独关闭时把这里置为 false。
+  bool canUseGaid;
+
   /// 是否允许 SDK 主动使用 `ACCESS_NETWORK_STATE` 权限，默认 true。
   bool canUseNetworkState;
 
@@ -96,6 +102,7 @@ class OSETPrivacyConfig {
     this.androidId,
     this.canUseOaid = true,
     this.oaid,
+    this.canUseGaid = true,
     this.canUseNetworkState = true,
     this.canUseStoragePermission = true,
     this.canReadInstalledPackages = true,
@@ -115,6 +122,7 @@ class OSETPrivacyConfig {
     String? androidId,
     bool? canUseOaid,
     String? oaid,
+    bool? canUseGaid,
     bool? canUseNetworkState,
     bool? canUseStoragePermission,
     bool? canReadInstalledPackages,
@@ -132,6 +140,7 @@ class OSETPrivacyConfig {
       androidId: androidId ?? this.androidId,
       canUseOaid: canUseOaid ?? this.canUseOaid,
       oaid: oaid ?? this.oaid,
+      canUseGaid: canUseGaid ?? this.canUseGaid,
       canUseNetworkState: canUseNetworkState ?? this.canUseNetworkState,
       canUseStoragePermission:
           canUseStoragePermission ?? this.canUseStoragePermission,
@@ -150,6 +159,7 @@ class OSETPrivacyConfig {
       'canUsePhoneState': canUsePhoneState,
       'canUseAndroidId': canUseAndroidId,
       'canUseOaid': canUseOaid,
+      'canUseGaid': canUseGaid,
       'canUseNetworkState': canUseNetworkState,
       'canUseStoragePermission': canUseStoragePermission,
       'canReadInstalledPackages': canReadInstalledPackages,

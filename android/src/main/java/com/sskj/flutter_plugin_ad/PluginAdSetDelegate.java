@@ -216,14 +216,16 @@ public class PluginAdSetDelegate implements PluginRegistry.ActivityResultListene
         boolean isDebug = Boolean.TRUE.equals(call.argument("isDebug"));
         String userId = call.argument(USER_ID);
         Map<String, Object> privacyConfig = call.argument(PRIVACY_CONFIG);
-        Log.d(TAG, "initAd: " + appKey + ", isDebug: " + isDebug);
+        Log.d(TAG, "initAd: " + appKey + ", isDebug: " + isDebug
+                + ", userId: " + userId
+                + ", privacyConfig: " + privacyConfig);
         AtomicBoolean replied = new AtomicBoolean(false);
 
         try {
             OSETSDKProtected.install(activity.getApplication());
             OSETSDK sdk = OSETSDK.getInstance()
                     // 隐私合规配置
-                    .setCustomController(new OSETCustomControllerImpl(privacyConfig));
+                    .setCustomController(new OSETCustomControllerImpl(privacyConfig, isDebug));
             if (!TextUtils.isEmpty(userId)) {
                 // 接入方的用户 Id，用于根据用户反馈排查问题，没有可不传
                 sdk = sdk.setUserId(userId);
@@ -272,21 +274,36 @@ public class PluginAdSetDelegate implements PluginRegistry.ActivityResultListene
      */
     public static class OSETCustomControllerImpl extends OSETCustomController {
 
-        private final Map<String, Object> config;
+        private static final String TAG_PRIVACY = "adset_plugin";
 
-        public OSETCustomControllerImpl(Map<String, Object> config) {
+        private final Map<String, Object> config;
+        /**
+         * 是否打印 SDK 对隐私开关的每次查询，便于接入方自检配置是否生效（随 initAd 的 debug 开关走）
+         */
+        private final boolean debug;
+
+        public OSETCustomControllerImpl(Map<String, Object> config, boolean debug) {
             this.config = config == null ? new HashMap<String, Object>() : config;
+            this.debug = debug;
+        }
+
+        private <T> T log(String key, T value) {
+            if (debug) {
+                Log.d(TAG_PRIVACY, "SDK 查询隐私配置 " + key + " -> " + value);
+            }
+            return value;
         }
 
         private boolean booleanValue(String key, boolean defaultValue) {
             Object value = config.get(key);
-            if (value instanceof Boolean) return (Boolean) value;
-            return defaultValue;
+            boolean result = value instanceof Boolean ? (Boolean) value : defaultValue;
+            return log(key, result);
         }
 
         private String stringValue(String key) {
             Object value = config.get(key);
-            return value instanceof String ? (String) value : null;
+            String result = value instanceof String ? (String) value : null;
+            return log(key, result);
         }
 
         private double doubleValue(String key) {
@@ -307,8 +324,10 @@ public class PluginAdSetDelegate implements PluginRegistry.ActivityResultListene
                 Location location = new Location(LocationManager.GPS_PROVIDER);
                 location.setLatitude(doubleValue("latitude"));
                 location.setLongitude(doubleValue("longitude"));
+                log("getLocation", location.getLatitude() + "," + location.getLongitude());
                 return location;
             }
+            log("getLocation", "null");
             return null;
         }
 
@@ -348,6 +367,12 @@ public class PluginAdSetDelegate implements PluginRegistry.ActivityResultListene
             return stringValue("oaid");
         }
 
+        /// 是否允许 SDK 主动使用 GAID（6.6.0.0 起从 oaid 开关中独立出来）
+        @Override
+        public boolean canUseGaid() {
+            return booleanValue("canUseGaid", true);
+        }
+
         /// 是否允许 SDK 主动使用 ACCESS_NETWORK_STATE 权限
         @Override
         public boolean canUseNetworkState() {
@@ -375,8 +400,10 @@ public class PluginAdSetDelegate implements PluginRegistry.ActivityResultListene
                 for (Object item : (List<?>) value) {
                     if (item instanceof String) packages.add((String) item);
                 }
+                log("getInstalledPackages", packages.size() + " 个");
                 return packages;
             }
+            log("getInstalledPackages", "null");
             return null;
         }
 

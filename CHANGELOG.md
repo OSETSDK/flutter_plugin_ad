@@ -71,3 +71,13 @@
   - 倍孜 5.5.0.2.6、Tanx 3.7.37.4、章鱼 2.6.8.11.1、华为 13.4.90.300.1 版本不变
 - 移除 Android 端全屏视频实现（6.6.0.0 基础包已不再包含 com.kc.openset.ad.full）：
   `showFullscreenVideoAd` 调用后回调 `onAdFailed`，Dart 侧 `OSETFullVideoAdLoader` 保留，iOS 全屏视频不受影响
+
+## [1.1.41]
+- 安卓原生SDK升级至 6.6.1.0（maven 已发布版本），适配器同步：
+  - 新增有道渠道 `com.shenshi:ad-youdao-adapter:4.4.9.3`
+  - 海量升级至 3.483.10.449.1
+  - 百度 9.460.1、GroMore 7.8.1.4.1、SigMob 4.25.84.1、快手 5.9.10.1.1、广点通 4.710.1580.1、
+    倍孜 5.5.0.2.6、Tanx 3.7.37.4、章鱼 2.6.8.11.1、华为 13.4.90.300.1 不变
+- 隐私合规配置补充 GAID 独立开关 `canUseGaid`（原生 SDK 6.6.0.0 起 GAID 从 OAID 开关中拆出，单独控制）
+- `debug: true` 时输出原生 SDK 对隐私开关的每次查询（TAG：`adset_plugin`），便于接入方自检配置是否真正生效
+- 6.6.1.0 已修复 6.6.0.x 发布包缺少 `com.kc.openset.util.OSETHttpBounds` 导致的 `NoClassDefFoundError`
