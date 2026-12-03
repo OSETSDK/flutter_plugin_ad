@@ -104,7 +104,7 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.8.6'
 
     //基础包 start
-    implementation("com.shenshi:ad-openset-sdk:6.6.1.0")
+    implementation("com.shenshi:ad-openset-sdk:6.6.1.0-nmw") // 定制包：内置 倍业(by) + 推易(ty)
     //基础包 end
 
     //    百度 start
