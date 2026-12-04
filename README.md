@@ -9,7 +9,7 @@
 
 ```
 dependencies:
-  flutter_openset_ads: ^1.1.42
+  flutter_openset_ads: ^1.1.43
 ```
 
 

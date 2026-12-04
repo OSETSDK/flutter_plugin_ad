@@ -72,6 +72,11 @@
 - 移除 Android 端全屏视频实现（6.6.0.0 基础包已不再包含 com.kc.openset.ad.full）：
   `showFullscreenVideoAd` 调用后回调 `onAdFailed`，Dart 侧 `OSETFullVideoAdLoader` 保留，iOS 全屏视频不受影响
 
+## [1.1.43]
+- 安卓基础包改为 `com.shenshi:ad-openset-sdk:6.6.1.0-mw`：内置渠道仅保留 推易(ty)，不再内置 倍业(by)
+  - 章鱼仍由 `ad-zhangyu-adapter` 提供、有道由 `ad-youdao-adapter:4.4.9.3` 提供，不受影响
+  - 基础包内 `BuildConfig` 版本名仍为 `6.6.1.0`，后缀只体现在 maven 坐标与内置包组合上
+
 ## [1.1.42]
 - 安卓基础包改为定制包 `com.shenshi:ad-openset-sdk:6.6.1.0-nmw`：内置渠道为 倍业(by) + 推易(ty)（原通用包内置的是泛为+章鱼）
   - 章鱼渠道仍由 `ad-zhangyu-adapter` 提供，不受影响；泛为内置渠道在定制包中不再包含
