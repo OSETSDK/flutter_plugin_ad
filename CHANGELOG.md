@@ -72,6 +72,14 @@
 - 移除 Android 端全屏视频实现（6.6.0.0 基础包已不再包含 com.kc.openset.ad.full）：
   `showFullscreenVideoAd` 调用后回调 `onAdFailed`，Dart 侧 `OSETFullVideoAdLoader` 保留，iOS 全屏视频不受影响
 
+## [1.1.44]
+- 安卓基础包升级至定制包 `com.shenshi:ad-openset-sdk:6.6.1.3-abcnlmw`（内核 6.6.1.3），内置渠道：
+  泛为、旺脉、章鱼、趣盟(海量)、倍业、推易
+- 新增 `com.squareup.okhttp3:okhttp:4.12.0` 依赖：内置旺脉渠道依赖 okhttp，
+  缺失会报 `NoClassDefFoundError: okhttp3/OkHttpClient$Builder` 导致旺脉广告加载失败
+- 渠道范围调整：移除 倍孜、Tanx、华为 三个适配器；海量、章鱼改由基础包内置提供，不再单独引入适配器
+- 有道适配器保持 `com.shenshi:ad-youdao-adapter:4.4.9.3`
+
 ## [1.1.43]
 - 安卓基础包改为 `com.shenshi:ad-openset-sdk:6.6.1.0-mw`：内置渠道仅保留 推易(ty)，不再内置 倍业(by)
   - 章鱼仍由 `ad-zhangyu-adapter` 提供、有道由 `ad-youdao-adapter:4.4.9.3` 提供，不受影响
